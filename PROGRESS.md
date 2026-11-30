@@ -83,4 +83,8 @@ through the API  HTR-CRT-500 stock 8 · E2E order status "done", category "elect
 
 ## Upload status
 
-Not uploaded yet at the time of writing — see the session report. This section is replaced once the push and the CI run have been confirmed.
+**Not on GitHub yet** (30 November 2026, end of the first session).
+
+- The build session's GitHub connection (account `sami1507`, identity verified) can push to existing repositories but cannot create new ones, and no signed-in browser was available to create one.
+- The complete repository — all commits — was handed over as a git bundle in the session report, so nothing is lost.
+- Next step: create an empty private repository named `turs-maintenance-tracker`, then push `main` to it and read the first GitHub Actions run. Until that run has been seen, the CI workflow is **unverified on GitHub**; its steps were rehearsed locally one by one (see the table above).
