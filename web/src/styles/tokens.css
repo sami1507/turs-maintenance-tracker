@@ -1,0 +1,78 @@
+/*
+ * Design tokens. Visual language: a machine nameplate — graphite ink on warm
+ * paper, hard rules, safety amber, hazard stripes and indicator lamps.
+ */
+:root {
+  /* Follow the system by default; the preferences menu can pin a scheme by
+     rewriting <meta name="color-scheme">, which these selectors map back. */
+  color-scheme: light dark;
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  --paper: light-dark(#efebe2, #101214);
+  --surface: light-dark(#faf8f3, #181b1e);
+  --surface-2: light-dark(#e6e1d5, #21252a);
+  --ink: light-dark(#16181a, #eceae4);
+  --ink-2: light-dark(#474c52, #b1b5ba);
+  --ink-3: light-dark(#63686e, #8d9298);
+  --line: light-dark(#16181a, #454b52);
+  --line-soft: light-dark(#d2ccbe, #2b3035);
+  --grid: light-dark(rgb(22 24 26 / 0.045), rgb(255 255 255 / 0.028));
+  --shadow: light-dark(#16181a, #000);
+
+  --amber: #f2a900;
+  --amber-hi: #ffc533;
+  --on-amber: #16181a;
+  --amber-ink: light-dark(#855600, #f5b83d);
+  --amber-wash: light-dark(#fbeccb, #33290f);
+
+  --ok: light-dark(#16703c, #4fcf86);
+  --ok-lamp: #2fbf71;
+  --ok-wash: light-dark(#dcefe2, #14291d);
+  --down: light-dark(#b8261f, #ff7168);
+  --down-lamp: #f0443a;
+  --down-wash: light-dark(#f9dfdc, #331614);
+  --info: light-dark(#1d58a0, #86b9f2);
+  --info-wash: light-dark(#dde8f5, #14222f);
+
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.0625rem;
+  --step-2: 1.3125rem;
+  --step-3: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --step-4: clamp(2.2rem, 1.5rem + 3vw, 3.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --rule: 1.5px;
+  --radius: 3px;
+  /* Hard, offset "stamped plate" shadow; mirrored for right-to-left. */
+  --lift-x: 3px;
+  --lift: var(--lift-x) 3px 0 var(--shadow);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rail: 15rem;
+}
+
+:root[dir='rtl'] {
+  --lift-x: -3px;
+}
+
+/* Arabic reads better a touch larger and looser than Latin at the same size. */
+:root:lang(ar) {
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+}
