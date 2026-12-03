@@ -1,6 +1,6 @@
 # Progress — Turs (تُرس)
 
-Last updated: 30 November 2026 (first build session).
+Last updated: 3 December 2026 (uploaded; CI verified). Built 30 November 2026.
 
 ## Done
 
@@ -25,7 +25,7 @@ Everything in the scope of [PLAN.md](PLAN.md):
 | 8 | Arabic + English everywhere; RTL/LTR; choices persist | ✅ | dictionary parity test; browser journey switches language and reloads |
 | 9 | Loading, empty, error, success states; translated validation | ✅ | implemented on every screen; validation and error mapping covered by tests |
 | 10 | Phone/tablet/desktop; light/dark; no axe violations | ✅ (automated) | axe-core: 16 screen scans (English/light, Arabic/dark), 0 violations; screenshots at 1440 px and 390 px |
-| 11 | All checks pass locally; CI workflow without secrets | ✅ locally · CI: see "Upload status" | `npm run check` |
+| 11 | All checks pass locally; CI workflow without secrets | ✅ locally and on GitHub Actions | `npm run check`; CI run 47036232276 |
 | 12 | No secrets in the repository | ✅ | `.env` is git-ignored and absent from `git ls-files`; CI uses throwaway container credentials |
 
 ## Checks that were actually run
@@ -83,8 +83,8 @@ through the API  HTR-CRT-500 stock 8 · E2E order status "done", category "elect
 
 ## Upload status
 
-**Not on GitHub yet** (30 November 2026, end of the first session).
+**On GitHub since 3 December 2026:** https://github.com/sami1507/turs-maintenance-tracker (public; the repository and its MIT licence were created by the account owner, and the project history was added on top of that initial commit).
 
-- The build session's GitHub connection (account `sami1507`, identity verified) can push to existing repositories but cannot create new ones, and no signed-in browser was available to create one.
-- The complete repository — all commits — was handed over as a git bundle in the session report, so nothing is lost.
-- Next step: create an empty private repository named `turs-maintenance-tracker`, then push `main` to it and read the first GitHub Actions run. Until that run has been seen, the CI workflow is **unverified on GitHub**; its steps were rehearsed locally one by one (see the table above).
+- Pushed `main`; the remote head was read back and matched the local commit.
+- **GitHub Actions: first run passed** (run 47036232276, 3 Dec 2026) — formatting, lint, type check, 41 API tests against the PostgreSQL 16 service + 28 web tests, build, migrate + seed on an empty database, and the smoke test of the built app all succeeded.
+- Not deployed anywhere: the repository holds source only, there is no live demo link.
