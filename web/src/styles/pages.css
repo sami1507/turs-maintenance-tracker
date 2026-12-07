@@ -313,6 +313,10 @@
   font-size: var(--step--1);
 }
 .plate__jobs a {
+  /* A text link alone in the card footer: at least a 24px target (WCAG 2.2, 2.5.8). */
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
   font-weight: 600;
 }
 .plate__actions {
@@ -346,6 +350,7 @@
   color: var(--ink-2);
   font-weight: 500;
   text-decoration: none;
+  min-block-size: 24px;
 }
 .crumb:hover {
   color: var(--ink);
@@ -596,8 +601,12 @@
   display: block;
   block-size: 100%;
   background: var(--ink);
-  transform-origin: inline-start;
+  /* transform-origin has no logical keyword: grow from the side each language starts on. */
+  transform-origin: left;
   animation: grow-x 0.6s var(--ease) backwards;
+}
+[dir='rtl'] .bars__fill {
+  transform-origin: right;
 }
 @keyframes grow-x {
   from {

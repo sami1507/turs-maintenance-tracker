@@ -22,10 +22,13 @@ export function ParetoChart({
   rows,
   title,
   description,
+  barLabel,
 }: {
   rows: Insights['byMachine'];
   title: string;
   description: string;
+  /** The hover text of one bar, in the reader's language. */
+  barLabel: (row: Insights['byMachine'][number]) => string;
 }) {
   const plotW = W - M.left - M.right;
   const plotH = H - M.top - M.bottom;
@@ -68,7 +71,7 @@ export function ParetoChart({
             width={barW}
             height={Math.max(1, M.top + plotH - yMinutes(row.minutes))}
           >
-            <title>{`${row.code}: ${row.minutes} min, ${row.stops} stops, ${row.cumulativePct}%`}</title>
+            <title>{barLabel(row)}</title>
           </rect>
           <text className="pareto__value" x={x(i)} y={yMinutes(row.minutes) - 6} textAnchor="middle">
             {row.minutes}

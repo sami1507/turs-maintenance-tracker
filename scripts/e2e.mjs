@@ -337,6 +337,8 @@ async function journey() {
   await sup.page.getByText(/Stock of HTR-CRT-500 is now 8\./).waitFor();
   check('supervisor restock is applied (3 + 5 = 8)', true);
   await row.getByRole('button', { name: 'History' }).click();
+  // The ledger loads after the dialog opens: wait for its rows before counting them.
+  await supDialog.locator('tbody tr').first().waitFor();
   check('ledger shows the consumption and the receipt', (await supDialog.locator('tbody tr').count()) >= 3);
   await sup.context.close();
 

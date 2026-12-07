@@ -130,7 +130,9 @@ describe('downtime insights', () => {
 
   it('counts a running stoppage up to now and reports live floor state', async () => {
     await stop(fx.machineA, new Date(Date.now() - 45 * 60_000).toISOString(), null);
-    const res = await tech.get('/api/insights?days=1');
+    // "Last 1 day" starts at the plant's midnight, so in the first 45 minutes after midnight part of
+    // this stoppage falls before it and the test used to fail. Two days always hold all 45 minutes.
+    const res = await tech.get('/api/insights?days=2');
     expect(res.body.kpis.downtimeMinutes).toBeGreaterThanOrEqual(44);
     expect(res.body.kpis.downtimeMinutes).toBeLessThanOrEqual(46);
     expect(res.body.kpis).toMatchObject({
