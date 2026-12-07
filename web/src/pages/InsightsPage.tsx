@@ -92,7 +92,19 @@ function Report({ data, dimmed }: { data: Insights; dimmed: boolean }) {
               <Target size={20} aria-hidden="true" />
               {callout}
             </p>
-            <ParetoChart rows={byMachine} title={t('insights.pareto')} description={callout} />
+            <ParetoChart
+              rows={byMachine}
+              title={t('insights.pareto')}
+              description={callout}
+              barLabel={(row) =>
+                t('insights.barTitle', {
+                  code: row.code,
+                  duration: formatDuration(row.minutes, t),
+                  stops: row.stops,
+                  pct: row.cumulativePct,
+                })
+              }
+            />
             <div className="legend" aria-hidden="true">
               <span>
                 <i /> {t('insights.legendVital')}

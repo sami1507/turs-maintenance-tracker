@@ -45,7 +45,12 @@ const rows: Insights['byMachine'] = [
 describe('ParetoChart', () => {
   it('draws one bar per machine and highlights the vital few', () => {
     const { container } = render(
-      <ParetoChart rows={rows} title="Downtime by machine" description="3 of 4 machines cause 81%." />,
+      <ParetoChart
+        rows={rows}
+        title="Downtime by machine"
+        description="3 of 4 machines cause 81%."
+        barLabel={(row) => `bar ${row.code} ${row.stops}`}
+      />,
     );
     expect(
       screen.getByRole('img', { name: /Downtime by machine\. 3 of 4 machines cause 81%\./ }),
@@ -56,10 +61,17 @@ describe('ParetoChart', () => {
     expect(container.querySelectorAll('.pareto__dot')).toHaveLength(4);
     expect(screen.getByText('FW-01')).toBeInTheDocument();
     expect(screen.getByText('847')).toBeInTheDocument();
+    // Each bar's hover text comes from the caller, so it is in the reader's language.
+    expect([...container.querySelectorAll('.pareto__bar title')].map((n) => n.textContent)).toEqual([
+      'bar FW-01 13',
+      'bar CT-03 10',
+      'bar OV-11 4',
+      'bar MW-02 5',
+    ]);
   });
 
   it('keeps every bar inside the plot area', () => {
-    const { container } = render(<ParetoChart rows={rows} title="t" description="d" />);
+    const { container } = render(<ParetoChart rows={rows} title="t" description="d" barLabel={() => ''} />);
     for (const bar of container.querySelectorAll('.pareto__bar')) {
       const y = Number(bar.getAttribute('y'));
       const height = Number(bar.getAttribute('height'));

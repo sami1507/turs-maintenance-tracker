@@ -243,6 +243,7 @@ export const en = {
     minutesCol: 'Minutes',
     stopsCol: 'Stops',
     shareCol: 'Cumulative',
+    barTitle: '{code}: {duration} lost, stopped {stops} times, cumulative share {pct}%',
   },
   handover: {
     title: 'Shift handover',
@@ -570,6 +571,7 @@ export const ar: Dictionary = {
     minutesCol: 'الدقائق',
     stopsCol: 'التوقفات',
     shareCol: 'التراكمي',
+    barTitle: '{code}: {duration} ضائعة، مرات التوقف {stops}، النسبة التراكمية {pct}%',
   },
   handover: {
     title: 'تسليم الوردية',

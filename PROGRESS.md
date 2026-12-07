@@ -88,3 +88,16 @@ through the API  HTR-CRT-500 stock 8 · E2E order status "done", category "elect
 - Pushed `main`; the remote head was read back and matched the local commit.
 - **GitHub Actions: first run passed** (run 47036232276, 3 Dec 2026) — formatting, lint, type check, 41 API tests against the PostgreSQL 16 service + 28 web tests, build, migrate + seed on an empty database, and the smoke test of the built app all succeeded.
 - Not deployed anywhere: the repository holds source only, there is no live demo link.
+
+## 8 December 2026 — review pass
+
+Branch `fix/insights-labels-and-targets`, opened as a pull request; not merged, not deployed.
+
+- The Pareto chart's hover text was English on the Arabic screen (`FW-01: 847 min, 13 stops, 48.7%`, with "1 stops" in English). It now comes from the dictionary in both languages.
+- The by-cause bars animated from their centre: `transform-origin: inline-start` is not a valid value, so it was ignored. They now grow from the side each language starts on.
+- The "open jobs" link on each machine card and the "All faults" link above a work order were 20px tall. Both are now at least 24px (WCAG 2.2, 2.5.8).
+- `scripts/e2e.mjs` counted the stock ledger's rows before they had loaded, so "ledger shows the consumption and the receipt" failed on every run here. It now waits for the first row.
+- `insights-handover.test.ts` failed in the first 45 minutes after the plant's midnight: "last 1 day" starts at midnight, so part of a 45-minute stoppage fell outside it. The test now asks for two days.
+
+Checks: `npm run check` (format, lint, typecheck, 41 server + 28 web tests, build) and `node scripts/e2e.mjs` (21 checks) pass. axe (WCAG 2.0–2.2 A/AA) on all six screens at 1440 and 390px in Arabic and English: no violations, no sideways scrolling.
+
